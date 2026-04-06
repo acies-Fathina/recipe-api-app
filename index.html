@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Food Recipe Generator</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #fff3e0;
+      padding: 30px;
+    }
+
+    button {
+      padding: 12px 25px;
+      background: #ff5722;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    button:hover {
+      background: #e64a19;
+    }
+
+    .card {
+      margin-top: 20px;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .desc {
+      margin-top: 10px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1> Recipe Viewer</h1>
+
+  <button onclick="getMeal()">Get Recipe</button>
+
+  <div id="meal"></div>
+
+  <script>
+    let fullText = "";
+
+    async function getMeal() {
+      document.getElementById("meal").innerHTML = "Loading...";
+
+      try {
+        let res = await fetch("https://www.themealdb.com/api/json/v1/1/random.php");
+        let data = await res.json();
+
+        let meal = data.meals[0];
+        fullText = meal.strInstructions;
+
+        document.getElementById("meal").innerHTML = `
+          <div class="card">
+            <h2>${meal.strMeal}</h2>
+            <img src="${meal.strMealThumb}" />
+            <p class="desc" id="desc">
+              ${fullText.substring(0, 120)}...
+            </p>
+            <button onclick="showMore()">Read More</button>
+          </div>
+        `;
+      } catch (err) {
+        document.getElementById("meal").innerHTML = "Failed to load data";
+      }
+    }
+
+    function showMore() {
+      document.getElementById("desc").innerText = fullText;
+    }
+  </script>
+
+</body>
+</html>
